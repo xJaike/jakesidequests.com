@@ -52,7 +52,7 @@
         <a class="btn btn-primary" href="#policy">Read the policy</a>
         <a class="btn btn-ghost" href="/byteforge/">Back to ByteForge</a>
       </div>
-      <p class="page-meta">Updated 27 October 2026 · App: ByteForge (com.jakesidequests.byteforge) · Developer: Jake Side Quests</p>
+      <p class="page-meta">Updated 2 November 2026 · App: ByteForge (com.jakesidequests.byteforge) · Developer: Jake Side Quests</p>
     </div>
   </section>
 
@@ -66,14 +66,14 @@
   <p>None. ByteForge has no accounts, no advertising, no analytics and no tracking, and it does not sell or share personal data. The app does not request Android's internet permission, so neither ByteForge nor the programs you run in it can connect to the internet.</p>
 
   <h2 id="your-projects">Your projects</h2>
-  <p>Your projects, their files, unsaved editor changes (kept so you can recover them), open tabs, when you last opened each project, its file history and named checkpoints, each project's run settings (program arguments, working folder and main class), and your custom code snippets are saved only in ByteForge's private storage on your phone. A project's files and history are removed when you delete the project, and everything is removed when you uninstall ByteForge. ByteForge turns off Android's device backup, so your projects are not copied to your Google backup either. To keep a copy, export the project as a ZIP.</p>
+  <p>Your projects, their files and PostgreSQL databases, unsaved editor changes and SQL tab text (kept so you can recover them), open tabs, when you last opened each project, its file history and named checkpoints, each project's run settings (program arguments, working folder and main class), and your custom code snippets are saved only in ByteForge's private storage on your phone. A project's files, databases and history are removed when you delete the project, and everything is removed when you uninstall ByteForge. ByteForge turns off Android's device backup, so your projects are not copied to your Google backup either. To keep a copy, export the project as a ZIP.</p>
 
   <h2 id="importing-and-exporting">Importing and exporting</h2>
-  <p>When you import a Java file or a project ZIP, Android's own file picker lets you choose one file, and ByteForge can read only that file. When you export, ByteForge writes only to the place you choose. Exported projects do not include file history or custom snippets. ByteForge cannot see any other files on your phone.</p>
+  <p>When you import a Java file or a project ZIP, Android's own file picker lets you choose one file, and ByteForge can read only that file. When you export, ByteForge writes only to the place you choose. Exported projects do not include databases, file history or custom snippets. ByteForge cannot see any other files on your phone.</p>
 
   <h2 id="running-your-programs">Running your programs</h2>
-  <p>ByteForge compiles and runs your code on your phone with its built-in Java runtime. Nothing is sent to a remote compiler. On phones with Linux kernel 5.9 or newer (most phones from the Android 12 era on), the compiler and your programs run in Android's isolated sandbox: they see only a copy of the open project and cannot read your other projects or ByteForge's files.</p>
-  <p>Older kernels, common on phones that launched with Android 10 or 11, cannot use this sandbox. There, your programs run with ByteForge's own access, so a program could read or change your other ByteForge projects, and the app shows a warning. They still cannot reach the internet or other apps' data. Only run code you trust.</p>
+  <p>ByteForge compiles and runs your code on your phone with its built-in Java runtime, and each project's database runs on your phone with its built-in PostgreSQL server. Nothing is sent to a remote compiler or database. On phones with Linux kernel 5.9 or newer (most phones from the Android 12 era on), the compiler, your programs and the database server run in Android's isolated sandbox: they see only a copy of the open project and its database, and cannot read your other projects or ByteForge's files.</p>
+  <p>Older kernels, common on phones that launched with Android 10 or 11, cannot use this sandbox. There, your programs run with ByteForge's own access, so a program could read or change your other ByteForge projects and their databases, and the app shows a warning. They still cannot reach the internet or other apps' data. Only run code you trust.</p>
 
   <h2 id="settings">Settings</h2>
   <p>Your app theme, editor theme, font size, Swing look and code-checking preference are saved only on your phone.</p>

@@ -53,7 +53,7 @@ python3 scripts/build_media.py
 
 ## Media from the app repositories
 
-`scripts/build_app_media.py` builds `assets/media/byteforge/` from screenshots in `../ByteForge/proof`, `assets/media/sinhs/` from two dashboards in `../sinhs-sis/design` (only dashboards: other screens show learners' names), and `assets/media/languagebridge/` from `../parley` (screenshots in `docs/screenshots`, captured with `adb exec-out screencap -p`). Phone screenshots are cropped to remove the status bar (carrier and notifications) and the navigation bar. LanguageBridge's Face-to-Face and Transcript screens were captured while the app was still called Parley, so the script redraws their header title in the app's font; once they are retaken, remove `RETITLE` from the script. Rebuild with Pillow:
+`scripts/build_app_media.py` builds `assets/media/byteforge/` from screenshots in `../ByteForge/proof`, `assets/media/sinhs/` from two dashboards in `../sinhs-sis/design` (only dashboards: other screens show learners' names), and `assets/media/languagebridge/` from `../parley` (screenshots in `docs/screenshots`, captured with `adb exec-out screencap -p`). Phone screenshots are cropped to remove the status bar (carrier and notifications) and the navigation bar. ByteForge's SQL tab screens come from a test project named `[test] Database`, so the script moves the title left over the prefix; once they are retaken, remove `drop_test_prefix` from the script. LanguageBridge's Face-to-Face and Transcript screens were captured while the app was still called Parley, so the script redraws their header title in the app's font; once they are retaken, remove `RETITLE` from the script. Rebuild with Pillow:
 
 ```sh
 python3 scripts/build_app_media.py

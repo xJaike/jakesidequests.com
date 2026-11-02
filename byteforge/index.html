@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ByteForge — Code anywhere. Run it for real. | Jake Side Quests</title>
-  <meta name="description" content="ByteForge is a Java IDE for Android. Write Java on your phone, compile it with the real Java 25 compiler, run console programs and Swing windows, and debug them step by step. No ads; works offline.">
+  <meta name="description" content="ByteForge is a Java IDE for Android. Write Java on your phone, compile it with the real Java 25 compiler, run console programs and Swing windows, debug them step by step, and query a real PostgreSQL database. No ads; works offline.">
   <meta name="theme-color" content="#07061a">
   <link rel="canonical" href="https://jakesidequests.com/byteforge/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jake Side Quests">
   <meta property="og:title" content="ByteForge — Code anywhere. Run it for real. | Jake Side Quests">
-  <meta property="og:description" content="ByteForge is a Java IDE for Android. Write Java on your phone, compile it with the real Java 25 compiler, run console programs and Swing windows, and debug them step by step. No ads; works offline.">
+  <meta property="og:description" content="ByteForge is a Java IDE for Android. Write Java on your phone, compile it with the real Java 25 compiler, run console programs and Swing windows, debug them step by step, and query a real PostgreSQL database. No ads; works offline.">
   <meta property="og:url" content="https://jakesidequests.com/byteforge/">
   <meta property="og:image" content="https://jakesidequests.com/assets/media/byteforge/tablet.webp">
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
@@ -54,8 +54,8 @@
             <p class="kana-note">A Java IDE for Android</p>
           </div>
           <h1 id="app-title" class="glitch" data-text="ByteForge" data-reveal>ByteForge</h1>
-          <p class="lede" data-reveal>Code anywhere. Run it for real. Write Java on your phone, compile it with the real Java 25 compiler, and run it right there, from console programs that ask for input to Swing windows you can tap.</p>
-          <ul class="chips" aria-label="At a glance" data-reveal><li class="chip">Android</li><li class="chip">Java 25</li><li class="chip">Works offline</li></ul>
+          <p class="lede" data-reveal>Code anywhere. Run it for real. Write Java on your phone, compile it with the real Java 25 compiler, and run it right there, from console programs that ask for input to Swing windows you can tap. Every project also gets its own real PostgreSQL database.</p>
+          <ul class="chips" aria-label="At a glance" data-reveal><li class="chip">Android</li><li class="chip">Java 25</li><li class="chip">PostgreSQL</li><li class="chip">Works offline</li></ul>
           <div class="hero-actions" data-reveal>
             <a class="btn btn-primary" href="#features" data-magnetic>Explore ByteForge</a>
             <a class="btn btn-ghost" href="#screens" data-magnetic>See it run</a>
@@ -65,7 +65,7 @@
 
         <div class="phones tall" aria-label="ByteForge screenshots">
           <figure class="phone left"><img src="/assets/media/byteforge/editor.webp" width="540" height="1080" alt="The ByteForge editor with a Java file, its code checks underlined."></figure>
-          <figure class="phone right"><img src="/assets/media/byteforge/issues.webp" width="540" height="1080" alt="The Problems list showing warnings and hints with explanations."></figure>
+          <figure class="phone right"><img src="/assets/media/byteforge/sql-results.webp" width="540" height="1080" alt="The SQL tab showing each sample student's average grade in a results table."></figure>
           <figure class="phone center"><img src="/assets/media/byteforge/swing.webp" width="540" height="1080" alt="A Swing store app, Tindahan ni Aling Nena, running inside ByteForge with a product table and a cart."></figure>
         </div>
       </div>
@@ -98,11 +98,34 @@
     </div>
   </section>
 
+  <section class="section container" id="database" aria-labelledby="database-title">
+    <h2 id="database-title" class="section-title" data-reveal>Store it.<br>Query it.</h2>
+    <p class="section-lede" data-reveal style="margin-top:22px">Every project gets its own real PostgreSQL 18 server, with nothing to install and no internet needed. Run SQL in its own tab, or connect from your Java program.</p>
+    <div class="screens tall">
+      <figure data-reveal><div class="phone"><img src="/assets/media/byteforge/sql-results.webp" width="540" height="1080" alt="The SQL tab with a query joining students and grades, and each student's average in a results table." loading="lazy"></div><figcaption>Results in a table</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/byteforge/sql-tables.webp" width="540" height="1080" alt="The Tables list showing the grades, pupils, and students tables with their columns and types." loading="lazy"></div><figcaption>Every table listed</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/byteforge/sql-keyboard.webp" width="540" height="1080" alt="Typing a query, with a row of SQL words such as SELECT, FROM, and WHERE above the keyboard." loading="lazy"></div><figcaption>SQL words on hand</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/byteforge/sql-java.webp" width="540" height="1080" alt="The Use in Java dialog showing JDBC code for the mydb database, with a Copy button." loading="lazy"></div><figcaption>JDBC code, ready to copy</figcaption></figure>
+    </div>
+    <div class="detail-grid">
+      <article class="holo" data-tilt data-reveal>
+        <h3>A tab just for SQL</h3>
+        <p>Run a script and read the results in a table. List your tables, open .sql files from your project, or load a small school database with Sample to practice on. psql’s \c, \l, \dt, and \d work too.</p>
+        <p>Databases aren’t in ZIP exports or file history, and deleting a project deletes them, so keep anything worth saving in an .sql file.</p>
+      </article>
+      <article class="holo" data-tilt data-reveal>
+        <h3>Your programs, too</h3>
+        <p>Connect with JDBC and a standard jdbc:postgresql URL, with no driver to add. Your program and the SQL tab use the same server at the same time, so transactions and locks behave as they do on any PostgreSQL server.</p>
+        <p>Use in Java shows the code, and the Database (JDBC) template is a complete program.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="section container" id="features" aria-labelledby="features-title">
     <h2 id="features-title" class="section-title" data-reveal>A real IDE<br>in your pocket</h2>
     <article class="holo experience" data-tilt data-reveal style="margin-top:56px">
       <h3>Not a simulator.</h3>
-      <p>ByteForge carries OpenJDK 25 inside the app. The real javac compiles your code, and a real JVM runs it on your phone’s processor. No remote compiler, no Termux, no root, and no computer needed.</p>
+      <p>ByteForge carries OpenJDK 25 and PostgreSQL 18 inside the app. The real javac compiles your code, a real JVM runs it on your phone’s processor, and a real database server answers its queries. No remote compiler, no Termux, no root, and no computer needed.</p>
     </article>
     <div class="feature-grid">
       <article class="feature"><p class="feature-number">01</p><h3>Java 25, for real</h3><p>Records, sealed types, pattern matching, text blocks, var, and the new compact source files with a simple main. The compiler stays loaded between builds, so rebuilding is quick.</p></article>
@@ -110,7 +133,7 @@
       <article class="feature"><p class="feature-number">03</p><h3>Mistakes, caught early</h3><p>As you type, ByteForge checks your code: red errors, amber warnings, and blue hints, right in the editor. It also spots strings compared with ==, empty catch blocks, unused imports, and unused variables. Filter the Problems list by severity.</p></article>
       <article class="feature"><p class="feature-number">04</p><h3>A console that talks back</h3><p>Programs that read input work like a terminal: type a line and press Enter, or send EOF. Run starts your project’s main class whichever file is open, and the button names it; its arrow switches to another. Save program arguments and a working folder too, then rerun, stop, clear, or copy the output.</p></article>
       <article class="feature"><p class="feature-number">05</p><h3>Swing and AWT windows</h3><p>Frames, buttons, text fields, dialogs, and Graphics2D drawings open inside the app with a modern FlatLaf look. Tap, type, scroll, zoom, and maximize or minimize windows.</p></article>
-      <article class="feature"><p class="feature-number">06</p><h3>Projects that keep</h3><p>Pick up where you left off from the home screen, or start from one of 6 templates. Multi-file projects with packages and folders, import and export as ZIP or .java files, and search across the project. Unsaved edits are recovered if the app closes.</p></article>
+      <article class="feature"><p class="feature-number">06</p><h3>Projects that keep</h3><p>Pick up where you left off from the home screen, or start from one of 7 templates. Multi-file projects with packages and folders: tap a folder to create or move files there, with no paths to type. Import and export as ZIP or .java files, and search across the project. Unsaved edits are recovered if the app closes.</p></article>
       <article class="feature"><p class="feature-number">07</p><h3>Step through it</h3><p>Debug offline with Step Into, Step Over, Step Out, and Continue. See local variables and the call stack, and follow your code into Swing callbacks and worker threads.</p></article>
       <article class="feature"><p class="feature-number">08</p><h3>Every version kept</h3><p>ByteForge keeps a local history of your files as you work. Name a checkpoint, compare versions, and restore one, even for a file you deleted.</p></article>
       <article class="feature"><p class="feature-number">09</p><h3>Find it, tidy it</h3><p>Find and replace in one file or across every Java file in the project, with a preview first. Format tidies a file in Google Java Format’s four-space style, compact source files included, and never touches what’s inside a text block. Snippets drop in loops, try/catch, or pieces you saved yourself.</p></article>
@@ -131,7 +154,7 @@
     <div class="detail-grid">
       <article class="holo" data-tilt data-reveal>
         <h3>What you need</h3>
-        <p>Android 10 or newer on a 64-bit phone or tablet. The first compile sets up the Java runtime once, which takes a little while. JavaFX, sound, and OpenGL aren’t supported.</p>
+        <p>Android 10 or newer on a 64-bit phone or tablet. The first compile sets up the Java runtime once, which takes a little while. The first database use in a project takes a little longer too, and each project that uses a database stores about 40 MB. JavaFX, sound, and OpenGL aren’t supported.</p>
       </article>
       <article class="holo" data-tilt data-reveal>
         <h3>Your code stays yours.</h3>

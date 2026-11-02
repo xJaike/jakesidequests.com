@@ -36,6 +36,16 @@ PHONES = {
     "swing": "phone-sari-1-shelf.png",
     "receipt": "phone-sari-3-receipt.png",
 }
+# SQL tab screenshots, from the same phone. Their project is called "[test] Database", so the
+# script moves "Database" left over the prefix; once they are retaken, remove drop_test_prefix.
+SQL_PHONES = {
+    "sql-results": "phone-sql-sample.png",
+    "sql-tables": "phone-sql-tables.png",
+    "sql-keyboard": "phone-sql-keyboard.png",
+    "sql-java": "phone-sql-use-in-java.png",
+}
+TITLE_BOX = (175, 165, 800, 235)
+WORD_GAP = 10
 # Debugger and tools screenshots are 1080x2340 from an emulator. Rows 48-2208 drop the navigation
 # bar and leave exactly 1:2; the status bar text above row 110 is painted over with the app bar.
 EMULATOR_CROP = (0, 48, 1080, 2208)
@@ -86,12 +96,34 @@ def retitle(image):
     return image
 
 
+def drop_test_prefix(image):
+    left, top, right, bottom = TITLE_BOX
+    background = image.getpixel((left, top))
+    pixels = image.load()
+    inked = [x for x in range(left, right)
+             if any(sum(abs(a - b) for a, b in zip(pixels[x, y], background)) > 60 for y in range(top, bottom))]
+    # The first wide gap in the title is the space after "[test]".
+    start = next(after for before, after in zip(inked, inked[1:]) if after - before > WORD_GAP)
+    title = image.crop((start, top, inked[-1] + 1, bottom))
+    ImageDraw.Draw(image).rectangle((inked[0], top, inked[-1], bottom - 1), fill=background)
+    image.paste(title, (inked[0], top))
+    return image
+
+
+def build_sql_phones():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, source in SQL_PHONES.items():
+        image = drop_test_prefix(Image.open(BYTEFORGE / "proof" / source).convert("RGB")).crop(PHONE_CROP)
+        save(image.resize(PHONE_SIZE, Image.LANCZOS), name)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     proof = BYTEFORGE / "proof"
     for name, source in PHONES.items():
         image = Image.open(proof / source).convert("RGB").crop(PHONE_CROP)
         save(image.resize(PHONE_SIZE, Image.LANCZOS), name)
+    build_sql_phones()
     for name, source in EMULATOR_PHONES.items():
         image = Image.open(proof / source).convert("RGB").crop(EMULATOR_CROP)
         pixels = image.load()
