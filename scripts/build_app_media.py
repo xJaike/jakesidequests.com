@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the app showcase media from their repositories: ByteForge screenshots from its proof
-folder, LanguageBridge screenshots from docs/screenshots, and two SINHS SIS dashboards from its
-design folder.
+folder, LanguageBridge and WebForge screenshots from docs/screenshots, and two SINHS SIS dashboards
+from its design folder.
 
-Run from the website repository with ../ByteForge, ../parley (LanguageBridge), and ../sinhs-sis
-checked out beside it:
+Run from the website repository with ../ByteForge, ../parley (LanguageBridge), ../WebForge, and
+../sinhs-sis checked out beside it:
 
     python3 scripts/build_app_media.py
 
@@ -18,9 +18,11 @@ from PIL import Image, ImageDraw, ImageFont
 SITE = pathlib.Path(__file__).resolve().parents[1]
 BYTEFORGE = SITE.parent / "ByteForge"
 LANGUAGEBRIDGE = SITE.parent / "parley"
+WEBFORGE = SITE.parent / "WebForge"
 SINHS = SITE.parent / "sinhs-sis"
 OUT = SITE / "assets/media/byteforge"
 LANGUAGEBRIDGE_OUT = SITE / "assets/media/languagebridge"
+WEBFORGE_OUT = SITE / "assets/media/webforge"
 SINHS_OUT = SITE / "assets/media/sinhs"
 
 # Phone screenshots are 1224x2700 from a real phone. Rows 120-2568 drop the status bar
@@ -64,6 +66,11 @@ RETITLE = ["face-to-face", "transcript"]
 HEADER_BG = (25, 40, 44)
 OLD_TITLE = (50, 200, 236, 270)
 OFFLINE_CHIP = (246, 200, 497, 269)
+# WebForge screenshots are 1080x2400 from an emulator. Rows 90-2330 drop the status bar and the
+# gesture bar and leave the app at 27:56 (--tall-phone-ratio in site.css).
+WEBFORGE_SCREENS = ["editor", "preview", "artisan", "database", "themes", "new-file"]
+WEBFORGE_CROP = (0, 90, 1080, 2330)
+WEBFORGE_SIZE = (540, 1120)
 # SINHS SIS dashboards, cropped to the top 16:10 of the page. Only dashboards: the class record,
 # attendance, and report card screens show learners' names.
 SINHS_SCREENS = {
@@ -141,13 +148,18 @@ def main():
         image = image.crop(PHONE_CROP)
         save(image.resize(PHONE_SIZE, Image.LANCZOS), name, LANGUAGEBRIDGE_OUT)
 
+    WEBFORGE_OUT.mkdir(parents=True, exist_ok=True)
+    for name in WEBFORGE_SCREENS:
+        image = Image.open(WEBFORGE / "docs/screenshots" / f"{name}.png").convert("RGB").crop(WEBFORGE_CROP)
+        save(image.resize(WEBFORGE_SIZE, Image.LANCZOS), name, WEBFORGE_OUT)
+
     SINHS_OUT.mkdir(parents=True, exist_ok=True)
     for name, (source, box) in SINHS_SCREENS.items():
         image = Image.open(SINHS / source).convert("RGB").crop(box)
         save(image.resize((SINHS_WIDTH, round(image.height * SINHS_WIDTH / image.width)), Image.LANCZOS), name, SINHS_OUT)
 
-    # Both launcher icons are vector drawables; byteforge/icon.svg and languagebridge/icon.svg
-    # redraw them with their launcher backgrounds.
+    # The launcher icons are vector drawables; byteforge/icon.svg, languagebridge/icon.svg, and
+    # webforge/icon.svg redraw them with their launcher backgrounds.
 
 
 if __name__ == "__main__":

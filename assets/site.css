@@ -522,6 +522,7 @@ button { font: inherit; color: inherit; }
 /* App pages (ByteForge, LanguageBridge): each app's own icon colors take the place of SENRITSU's worlds */
 [data-page="byteforge"], [data-app="byteforge"] { --app: #64dfb5; --app-2: #3de8ff; }
 [data-page="languagebridge"], [data-app="languagebridge"] { --app: #00e0c0; --app-2: #ff7a45; }
+[data-page="webforge"], [data-app="webforge"] { --app: #ffa36c; --app-2: #d293e3; --tall-phone-ratio: 27 / 56; }
 [data-app="sinhs"] { --app: #f2c94c; --app-2: #2f8fa8; }
 /* A long title such as LanguageBridge: smaller, so it fits beside the screenshots */
 .glitch.long { font-size: clamp(1.7rem, 8.8vw, 3.6rem); }
@@ -559,7 +560,7 @@ button { font: inherit; color: inherit; }
 }
 .mascot.app-mascot img { box-shadow: 0 0 0 2px rgb(255 255 255 / .85), 0 0 calc(40px + var(--beat) * 40px) color-mix(in srgb, var(--app) 60%, transparent); }
 .app-mascot .kana-note { color: var(--app); }
-.phones.tall .phone, .screens.tall .phone { aspect-ratio: 1 / 2; }
+.phones.tall .phone, .screens.tall .phone { aspect-ratio: var(--tall-phone-ratio, 1 / 2); }
 .wide-shot { margin-top: clamp(40px, 5vw, 64px); display: grid; gap: 16px; }
 .wide-shot .frame { padding: 10px; border-radius: 28px; background: linear-gradient(145deg, #2b2560, #0d0a24); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .25), 0 40px 80px -30px rgb(0 0 0 / .9), 0 0 80px color-mix(in srgb, var(--app, var(--cyan)) 18%, transparent); }
 .wide-shot img { display: block; width: 100%; height: auto; border-radius: 19px; }

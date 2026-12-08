@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebForge — Offline web IDE for Android | Jake Side Quests</title>
+  <meta name="description" content="WebForge is an offline Android IDE for building and previewing websites, running PHP and Laravel, and querying a local PostgreSQL database.">
+  <meta name="theme-color" content="#07061a">
+  <link rel="canonical" href="https://jakesidequests.com/webforge/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jake Side Quests">
+  <meta property="og:title" content="WebForge — Offline web IDE for Android | Jake Side Quests">
+  <meta property="og:description" content="WebForge is an offline Android IDE for building and previewing websites, running PHP and Laravel, and querying a local PostgreSQL database.">
+  <meta property="og:url" content="https://jakesidequests.com/webforge/">
+  <meta property="og:image" content="https://jakesidequests.com/assets/media/webforge/editor.webp">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="preload" href="/assets/fonts/delagothicone-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>document.documentElement.classList.add('js');window.revealFallback=setTimeout(function(){document.documentElement.classList.add('no-anim')},4000);</script>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/SplitText.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body id="top" data-page="webforge">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/" aria-label="Jake Side Quests home"><img src="/assets/images/jake-side-quests-emblem-96.webp" width="44" height="44" alt=""><span class="brand-name">Jake Side Quests</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#work" aria-current="location">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#say-hello">Say hi</a>
+    </nav>
+    <button class="sound-toggle" type="button" aria-pressed="false" data-sound hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="label">Music off</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="game-hero" aria-labelledby="app-title">
+    <div class="app-hero-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-context">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/#work">Work</a></li><li><span aria-current="page">WebForge</span></li></ol></nav>
+        <nav class="project-nav" aria-label="WebForge navigation"><a href="/webforge/" aria-current="page">Overview</a><a href="/webforge/privacy/">Privacy policy</a></nav>
+      </div>
+      <div class="game-hero-grid">
+        <div class="game-copy">
+          <div class="mascot app-mascot" data-reveal>
+            <img src="/webforge/icon.svg" width="128" height="128" alt="">
+            <p class="kana-note">An offline web IDE for Android</p>
+          </div>
+          <h1 id="app-title" class="glitch" data-text="WebForge" data-reveal>WebForge</h1>
+          <p class="lede" data-reveal>Build and preview websites on your phone. Edit and format HTML, CSS, JavaScript, TypeScript, and PHP. Run PHP, Laravel, and Node.js locally, and work with a PostgreSQL database for each project.</p>
+          <ul class="chips" aria-label="At a glance" data-reveal><li class="chip">Android</li><li class="chip">PHP</li><li class="chip">Laravel</li><li class="chip">PostgreSQL</li></ul>
+          <div class="hero-actions" data-reveal>
+            <a class="btn btn-primary" href="#screens" data-magnetic>See the screenshots</a>
+            <a class="btn btn-ghost" href="#features" data-magnetic>Explore features</a>
+          </div>
+          <p class="page-meta">Requires Android 12 or newer and a supported 64-bit device. Native runtimes also require support for Android’s isolated process and file broker.</p>
+        </div>
+        <div class="phones tall" aria-label="WebForge screenshots">
+          <figure class="phone left"><img src="/assets/media/webforge/artisan.webp" width="540" height="1120" alt="The Artisan catalog listing database and migration commands."></figure>
+          <figure class="phone right"><img src="/assets/media/webforge/preview.webp" width="540" height="1120" alt="A PHP notes page showing a session visit count and a note from PostgreSQL."></figure>
+          <figure class="phone center"><img src="/assets/media/webforge/editor.webp" width="540" height="1120" alt="The WebForge editor showing formatted PHP and the Format file button."></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="screens" aria-labelledby="screens-title">
+    <h2 id="screens-title" class="section-title" data-reveal>WebForge in use</h2>
+    <p class="section-lede" data-reveal>Captured from the running Android app using sample projects.</p>
+    <div class="screens tall">
+      <figure data-reveal><div class="phone"><img src="/assets/media/webforge/editor.webp" width="540" height="1120" alt="A PHP function in the editor after using Format file." loading="lazy"></div><figcaption>PHP editor and formatter</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/webforge/preview.webp" width="540" height="1120" alt="A local PHP page titled My notes, with a session visit count and Hello from PostgreSQL." loading="lazy"></div><figcaption>Local PHP preview</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/webforge/artisan.webp" width="540" height="1120" alt="Searchable Artisan commands, including Migrate and Preview migration SQL." loading="lazy"></div><figcaption>Laravel Artisan commands</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/webforge/database.webp" width="540" height="1120" alt="A PostgreSQL query returning a note from the Laravel practice project." loading="lazy"></div><figcaption>PostgreSQL query results</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/webforge/themes.webp" width="540" height="1120" alt="A PHP cart script in the Midnight theme, with a Blade view open in a second tab." loading="lazy"></div><figcaption>Editor themes</figcaption></figure>
+      <figure data-reveal><div class="phone"><img src="/assets/media/webforge/new-file.webp" width="540" height="1120" alt="The New file form creating a Laravel Blade view named contact in the views folder." loading="lazy"></div><figcaption>New files by type and folder</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section container" id="features" aria-labelledby="features-title">
+    <h2 id="features-title" class="section-title" data-reveal>What you can build</h2>
+    <div class="detail-grid">
+      <article class="holo" data-tilt data-reveal>
+        <h3>Start a web project</h3>
+        <p>Choose a static website, JavaScript, PHP, or Laravel starter. Pick the file type and destination folder when creating a file, or import a project from a folder or ZIP.</p>
+      </article>
+      <article class="holo" data-tilt data-reveal>
+        <h3>Edit and format offline</h3>
+        <p>Use file icons, editor themes, syntax highlighting, and an offline formatter for PHP and common web languages. Open Preview to see your local site as you work.</p>
+      </article>
+      <article class="holo" data-tilt data-reveal>
+        <h3>Practice Laravel</h3>
+        <p>Use the Notes starter to try migrations, build a form, and see where records go. The Artisan menu shows the command and its help before you run it.</p>
+      </article>
+      <article class="holo" data-tilt data-reveal>
+        <h3>Work with PostgreSQL</h3>
+        <p>Run SQL queries, inspect tables, and export a SQL dump. PHP projects can connect to their project database with PDO.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="marquee-track" data-marquee="-1"><span class="fill">Thanks for playing ✦</span><span>Thanks for playing ✦</span><span class="fill">Thanks for playing ✦</span><span>Thanks for playing ✦</span></div>
+  </div>
+  <div class="container footer-row">
+    <p>© 2026 Jake Side Quests</p>
+    <p>A little curiosity goes a long way.</p>
+    <div class="footer-links"><a href="/#work">Work</a><a href="/#about">About</a><a href="https://www.facebook.com/JakeSideQuests">Facebook</a></div>
+  </div>
+</footer>
+</body>
+</html>
