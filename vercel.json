@@ -36,6 +36,11 @@
   ],
   "redirects": [
     {
+      "source": "/jointflow/download/",
+      "destination": "https://blozhilxhdjeawxhjgau.supabase.co/functions/v1/jointflow-update/install",
+      "permanent": false
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

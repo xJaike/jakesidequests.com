@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="JointFlow">
+  <rect width="80" height="80" rx="18" fill="#0f5c4d"/>
+  <g fill="none" stroke-width="6.5">
+    <circle cx="30" cy="38" r="18" stroke="#94e0bc"/>
+    <circle cx="50" cy="42" r="18" stroke="#fff"/>
+  </g>
+  <path fill="#ffd166" d="M40 29l6 9h-3.5v12h-5V38H34z"/>
+</svg>

@@ -524,6 +524,7 @@ button { font: inherit; color: inherit; }
 [data-page="languagebridge"], [data-app="languagebridge"] { --app: #00e0c0; --app-2: #ff7a45; }
 [data-page="webforge"], [data-app="webforge"] { --app: #ffa36c; --app-2: #d293e3; --tall-phone-ratio: 27 / 56; }
 [data-page="throwing-showdown"], [data-app="throwing-showdown"] { --app: #ffd23f; --app-2: #ff5a3c; }
+[data-page="jointflow"], [data-app="jointflow"] { --app: #94e0bc; --app-2: #ffd166; --tall-phone-ratio: 27 / 55; }
 [data-app="sinhs"] { --app: #f2c94c; --app-2: #2f8fa8; }
 /* A long title such as LanguageBridge: smaller, so it fits beside the screenshots */
 .glitch.long { font-size: clamp(1.7rem, 8.8vw, 3.6rem); }
